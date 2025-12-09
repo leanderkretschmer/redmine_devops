@@ -1,0 +1,55 @@
+<% project = local_assigns[:project] || @project %>
+<% if project && project.module_enabled?(:devops) %>
+  <% setting = DevopsSetting.find_by(project_id: project.id) %>
+  <% if setting && setting.gitlab_enabled? %>
+    <% client = setting.gitlab_client %>
+    <% config = setting.gitlab_config %>
+    <% if config['project_id'] %>
+      <% commits = client.commits(config['project_id'], branch: config['branch'] || 'main', per_page: 5) rescue [] %>
+      <% merge_requests = client.merge_requests(config['project_id'], state: 'opened') rescue [] %>
+      <% pipelines = client.pipelines(config['project_id'], status: 'failed') rescue [] %>
+      
+      <div class="devops-block gitlab-block">
+        <h3><%= l(:label_gitlab_integration) %></h3>
+        
+        <% if commits.any? %>
+          <h4><%= l(:label_last_commits) %></h4>
+          <ul class="commit-list">
+            <% commits.each do |commit| %>
+              <li>
+                <span class="commit-message"><%= truncate(commit['message'], length: 60) %></span>
+                <span class="commit-author">- <%= commit['author_name'] %></span>
+                <%= link_to '→', "#{config['base_url']}/-/commit/#{commit['id']}", target: '_blank', class: 'external' %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+        
+        <% if merge_requests.any? %>
+          <h4><%= l(:label_merge_requests) %> (<%= merge_requests.length %>)</h4>
+          <ul class="mr-list">
+            <% merge_requests.first(5).each do |mr| %>
+              <li>
+                <%= link_to "!#{mr['iid']}: #{mr['title']}", mr['web_url'], target: '_blank', class: 'external' %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+        
+        <% if pipelines.any? %>
+          <h4><%= l(:label_failed_pipelines) %> (<%= pipelines.length %>)</h4>
+          <ul class="pipeline-list">
+            <% pipelines.first(5).each do |pipeline| %>
+              <li>
+                <%= link_to "Pipeline ##{pipeline['id']}", "#{config['base_url']}/-/pipelines/#{pipeline['id']}", target: '_blank', class: 'external' %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+        
+        <%= link_to l(:label_view_all), project_devops_gitlab_path(project), class: 'more-link' %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
+

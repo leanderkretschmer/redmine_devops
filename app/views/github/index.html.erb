@@ -1,0 +1,93 @@
+<% content_for :sidebar do %>
+  <%= render partial: 'devops/sidebar' %>
+<% end %>
+
+<h2><%= l(:label_github_integration) %></h2>
+
+<% if @devops_setting.github_enabled? && @owner && @repo %>
+  <div class="github-content">
+    <h3><%= l(:label_last_commits) %></h3>
+    <% if @commits.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th><%= l(:field_author) %></th>
+            <th><%= l(:field_message) %></th>
+            <th><%= l(:field_date) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @commits.first(10).each do |commit| %>
+            <tr>
+              <td><%= commit['commit']['author']['name'] %></td>
+              <td><%= truncate(commit['commit']['message'], length: 80) %></td>
+              <td><%= format_time(Time.parse(commit['commit']['author']['date'])) %></td>
+              <td><%= link_to 'Ansehen', commit['html_url'], target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+
+    <h3><%= l(:label_pull_requests) %></h3>
+    <% if @pull_requests.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><%= l(:field_subject) %></th>
+            <th><%= l(:field_status) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @pull_requests.first(10).each do |pr| %>
+            <tr>
+              <td>#<%= pr['number'] %></td>
+              <td><%= pr['title'] %></td>
+              <td><%= pr['state'] %></td>
+              <td><%= link_to 'Ansehen', pr['html_url'], target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+
+    <h3><%= l(:label_issues) %></h3>
+    <% if @issues.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><%= l(:field_subject) %></th>
+            <th><%= l(:field_status) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @issues.first(10).each do |issue| %>
+            <tr>
+              <td>#<%= issue['number'] %></td>
+              <td><%= issue['title'] %></td>
+              <td><%= issue['state'] %></td>
+              <td><%= link_to 'Ansehen', issue['html_url'], target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+  </div>
+<% else %>
+  <div class="warning">
+    <%= l(:text_github_not_configured) %>
+    <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops') %>
+  </div>
+<% end %>
+

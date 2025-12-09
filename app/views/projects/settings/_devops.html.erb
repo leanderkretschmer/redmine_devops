@@ -1,0 +1,3 @@
+<% if User.current.allowed_to?(:manage_devops, @project) %>
+  <%= render partial: 'settings/devops_settings', locals: { project: @project } %>
+<% end %>

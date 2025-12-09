@@ -1,0 +1,43 @@
+<% project = local_assigns[:project] || @project %>
+<% if project && project.module_enabled?(:devops) %>
+  <% setting = DevopsSetting.find_by(project_id: project.id) %>
+  <% if setting && setting.uptimekuma_enabled? %>
+    <% client = setting.uptimekuma_client %>
+    
+    <% status_summary = client.status_summary rescue nil %>
+    <% monitors = client.monitors rescue [] %>
+    
+    <div class="devops-block uptimekuma-block">
+      <h3><%= l(:label_uptimekuma_integration) %></h3>
+      
+      <% if status_summary %>
+        <div class="status-summary-compact">
+          <span class="status-up"><%= status_summary[:up] %> <%= l(:label_up) %></span>
+          <span class="status-down"><%= status_summary[:down] %> <%= l(:label_down) %></span>
+          <span class="status-pending"><%= status_summary[:pending] %> <%= l(:label_pending) %></span>
+        </div>
+      <% end %>
+      
+      <% if monitors.any? %>
+        <h4><%= l(:label_monitors) %></h4>
+        <ul class="monitor-list">
+          <% monitors.first(5).each do |monitor| %>
+            <li>
+              <span class="monitor-name"><%= truncate(monitor['name'], length: 40) %></span>
+              <span class="status-<%= monitor['status'] %>">
+                <%= case monitor['status']
+                    when 'up' then '✓'
+                    when 'down' then '✗'
+                    else '?'
+                    end %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+      
+      <%= link_to l(:label_view_all), project_devops_uptimekuma_path(project), class: 'more-link' %>
+    </div>
+  <% end %>
+<% end %>
+

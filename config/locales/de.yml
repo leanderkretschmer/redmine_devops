@@ -1,0 +1,54 @@
+de:
+  label_devops: DevOps
+  label_github_integration: GitHub Integration
+  label_gitlab_integration: GitLab Integration
+  label_jenkins_integration: Jenkins Integration
+  label_zabbix_integration: Zabbix Integration
+  label_uptimekuma_integration: UptimeKuma Integration
+  
+  label_github_repository: GitHub Repository
+  label_gitlab_project: GitLab Projekt
+  label_jenkins_job: Jenkins Job
+  label_zabbix_host: Zabbix Host
+  label_uptimekuma_monitor: UptimeKuma Monitor
+  
+  label_api_token: API Token
+  label_api_url: API URL
+  label_username: Benutzername
+  label_password: Passwort
+  
+  label_last_commits: Letzte Commits
+  label_pull_requests: Pull Requests
+  label_merge_requests: Merge Requests
+  label_pipelines: Pipelines
+  label_failed_jobs: Fehlgeschlagene Jobs
+  label_failed_pipelines: Fehlgeschlagene Pipelines
+  label_problems: Probleme
+  label_monitors: Monitore
+  label_status: Status
+  label_status_summary: Status-Übersicht
+  label_total: Gesamt
+  label_up: Online
+  label_down: Offline
+  label_pending: Wartend
+  label_maintenance: Wartung
+  
+  label_configure: Konfigurieren
+  label_refresh: Aktualisieren
+  label_test_connection: Verbindung testen
+  label_enable: Aktivieren
+  label_view_all: Alle anzeigen
+  label_view_details: Details anzeigen
+  label_overview: Übersicht
+  label_related_commits: Verknüpfte Commits
+  label_last_builds: Letzte Builds
+  
+  text_no_devops_services_configured: Keine DevOps-Services konfiguriert.
+  text_github_not_configured: GitHub ist nicht konfiguriert.
+  text_gitlab_not_configured: GitLab ist nicht konfiguriert.
+  text_jenkins_not_configured: Jenkins ist nicht konfiguriert.
+  text_zabbix_not_configured: Zabbix ist nicht konfiguriert.
+  text_uptimekuma_not_configured: UptimeKuma ist nicht konfiguriert.
+  text_no_failed_jobs: Keine fehlgeschlagenen Jobs
+  text_no_problems: Keine Probleme
+

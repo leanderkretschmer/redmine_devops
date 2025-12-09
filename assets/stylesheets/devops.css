@@ -1,0 +1,187 @@
+.devops-overview {
+  margin: 20px 0;
+}
+
+.devops-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.devops-service-card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  background: #f9f9f9;
+}
+
+.devops-service-card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.devops-block {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  margin: 10px 0;
+  background: #fff;
+}
+
+.devops-block h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.devops-block h4 {
+  margin-top: 15px;
+  font-size: 1em;
+  color: #666;
+}
+
+.devops-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.devops-block li {
+  padding: 5px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.devops-block li:last-child {
+  border-bottom: none;
+}
+
+.commit-list li,
+.pr-list li,
+.mr-list li,
+.job-list li,
+.problem-list li,
+.monitor-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.commit-message,
+.pr-list a,
+.mr-list a {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.commit-author {
+  color: #666;
+  font-size: 0.9em;
+  margin: 0 10px;
+}
+
+.more-link {
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+  font-size: 0.9em;
+}
+
+.status-up {
+  color: #28a745;
+}
+
+.status-down {
+  color: #dc3545;
+}
+
+.status-pending {
+  color: #ffc107;
+}
+
+.status-maintenance {
+  color: #6c757d;
+}
+
+.status-summary {
+  display: flex;
+  gap: 20px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.status-summary-compact {
+  display: flex;
+  gap: 15px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.status-item {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+.status-item.status-up {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-item.status-down {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-item.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-item.status-maintenance {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+.severity-0,
+.severity-1,
+.severity-2,
+.severity-3,
+.severity-4,
+.severity-5 {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.severity-0 { background: #28a745; color: white; }
+.severity-1 { background: #ffc107; color: black; }
+.severity-2 { background: #ff9800; color: white; }
+.severity-3 { background: #f44336; color: white; }
+.severity-4 { background: #9c27b0; color: white; }
+.severity-5 { background: #000000; color: white; }
+
+.commit-references {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.commit-references h3 {
+  margin-top: 0;
+}
+
+.commit-hash {
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 10px;
+}
+
+.external::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+

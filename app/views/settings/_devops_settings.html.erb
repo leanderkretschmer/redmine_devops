@@ -1,0 +1,172 @@
+<% project = local_assigns[:project] || @project %>
+<%= form_tag(devops_settings_path(project_id: project), method: :post, id: 'devops-settings-form') do %>
+  <% setting = DevopsSetting.find_or_initialize_by(project_id: project.id) %>
+  
+  <div class="box tabular">
+    <h3>GitHub</h3>
+    <p>
+      <%= label_tag 'devops_setting[github_config][enabled]', l(:label_enable) %>
+      <%= check_box_tag 'devops_setting[github_config][enabled]', '1', setting.github_config&.dig('enabled') %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[github_config][token]', l(:label_api_token) %>
+      <%= password_field_tag 'devops_setting[github_config][token]', setting.github_config&.dig('token'), size: 60, placeholder: 'GitHub Personal Access Token' %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[github_config][base_url]', l(:label_api_url) %>
+      <%= text_field_tag 'devops_setting[github_config][base_url]', setting.github_config&.dig('base_url') || 'https://api.github.com', size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[github_config][owner]', 'Owner/Organisation' %>
+      <%= text_field_tag 'devops_setting[github_config][owner]', setting.github_config&.dig('owner'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[github_config][repository]', l(:label_github_repository) %>
+      <%= text_field_tag 'devops_setting[github_config][repository]', setting.github_config&.dig('repository'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[github_config][branch]', 'Branch' %>
+      <%= text_field_tag 'devops_setting[github_config][branch]', setting.github_config&.dig('branch') || 'main', size: 60 %>
+    </p>
+    <p>
+      <%= button_tag l(:label_test_connection), type: 'button', class: 'test-connection', data: { service: 'github' } %>
+    </p>
+  </div>
+
+  <div class="box tabular">
+    <h3>GitLab</h3>
+    <p>
+      <%= label_tag 'devops_setting[gitlab_config][enabled]', l(:label_enable) %>
+      <%= check_box_tag 'devops_setting[gitlab_config][enabled]', '1', setting.gitlab_config&.dig('enabled') %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[gitlab_config][token]', l(:label_api_token) %>
+      <%= password_field_tag 'devops_setting[gitlab_config][token]', setting.gitlab_config&.dig('token'), size: 60, placeholder: 'GitLab Private Token' %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[gitlab_config][base_url]', l(:label_api_url) %>
+      <%= text_field_tag 'devops_setting[gitlab_config][base_url]', setting.gitlab_config&.dig('base_url'), size: 60, placeholder: 'https://gitlab.com' %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[gitlab_config][project_id]', 'Project ID' %>
+      <%= text_field_tag 'devops_setting[gitlab_config][project_id]', setting.gitlab_config&.dig('project_id'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[gitlab_config][branch]', 'Branch' %>
+      <%= text_field_tag 'devops_setting[gitlab_config][branch]', setting.gitlab_config&.dig('branch') || 'main', size: 60 %>
+    </p>
+    <p>
+      <%= button_tag l(:label_test_connection), type: 'button', class: 'test-connection', data: { service: 'gitlab' } %>
+    </p>
+  </div>
+
+  <div class="box tabular">
+    <h3>Jenkins</h3>
+    <p>
+      <%= label_tag 'devops_setting[jenkins_config][enabled]', l(:label_enable) %>
+      <%= check_box_tag 'devops_setting[jenkins_config][enabled]', '1', setting.jenkins_config&.dig('enabled') %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[jenkins_config][username]', l(:label_username) %>
+      <%= text_field_tag 'devops_setting[jenkins_config][username]', setting.jenkins_config&.dig('username'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[jenkins_config][api_token]', l(:label_api_token) %>
+      <%= password_field_tag 'devops_setting[jenkins_config][api_token]', setting.jenkins_config&.dig('api_token'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[jenkins_config][base_url]', l(:label_api_url) %>
+      <%= text_field_tag 'devops_setting[jenkins_config][base_url]', setting.jenkins_config&.dig('base_url'), size: 60, placeholder: 'https://jenkins.example.com' %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[jenkins_config][job_name]', l(:label_jenkins_job) %>
+      <%= text_field_tag 'devops_setting[jenkins_config][job_name]', setting.jenkins_config&.dig('job_name'), size: 60, placeholder: 'Optional: Spezifischer Job' %>
+    </p>
+    <p>
+      <%= button_tag l(:label_test_connection), type: 'button', class: 'test-connection', data: { service: 'jenkins' } %>
+    </p>
+  </div>
+
+  <div class="box tabular">
+    <h3>Zabbix</h3>
+    <p>
+      <%= label_tag 'devops_setting[zabbix_config][enabled]', l(:label_enable) %>
+      <%= check_box_tag 'devops_setting[zabbix_config][enabled]', '1', setting.zabbix_config&.dig('enabled') %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[zabbix_config][username]', l(:label_username) %>
+      <%= text_field_tag 'devops_setting[zabbix_config][username]', setting.zabbix_config&.dig('username'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[zabbix_config][password]', l(:label_password) %>
+      <%= password_field_tag 'devops_setting[zabbix_config][password]', setting.zabbix_config&.dig('password'), size: 60 %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[zabbix_config][base_url]', l(:label_api_url) %>
+      <%= text_field_tag 'devops_setting[zabbix_config][base_url]', setting.zabbix_config&.dig('base_url'), size: 60, placeholder: 'https://zabbix.example.com' %>
+    </p>
+    <p>
+      <%= button_tag l(:label_test_connection), type: 'button', class: 'test-connection', data: { service: 'zabbix' } %>
+    </p>
+  </div>
+
+  <div class="box tabular">
+    <h3>UptimeKuma</h3>
+    <p>
+      <%= label_tag 'devops_setting[uptimekuma_config][enabled]', l(:label_enable) %>
+      <%= check_box_tag 'devops_setting[uptimekuma_config][enabled]', '1', setting.uptimekuma_config&.dig('enabled') %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[uptimekuma_config][api_token]', l(:label_api_token) %>
+      <%= password_field_tag 'devops_setting[uptimekuma_config][api_token]', setting.uptimekuma_config&.dig('api_token'), size: 60, placeholder: 'UptimeKuma API Token (optional)' %>
+      <em class="info">Hinweis: Wenn kein Token gesetzt ist, wird versucht, ohne Authentifizierung zuzugreifen.</em>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[uptimekuma_config][base_url]', l(:label_api_url) %>
+      <%= text_field_tag 'devops_setting[uptimekuma_config][base_url]', setting.uptimekuma_config&.dig('base_url'), size: 60, placeholder: 'https://uptime.example.com' %>
+    </p>
+    <p>
+      <%= label_tag 'devops_setting[uptimekuma_config][show_status_pages]', 'Status-Seiten anzeigen' %>
+      <%= check_box_tag 'devops_setting[uptimekuma_config][show_status_pages]', '1', setting.uptimekuma_config&.dig('show_status_pages') %>
+    </p>
+    <p>
+      <%= button_tag l(:label_test_connection), type: 'button', class: 'test-connection', data: { service: 'uptimekuma' } %>
+    </p>
+  </div>
+
+  <%= submit_tag l(:button_save) %>
+<% end %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.test-connection').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var service = this.dataset.service;
+        var form = document.getElementById('devops-settings-form');
+        var formData = new FormData(form);
+        
+        fetch('<%= test_connection_devops_settings_path(project_id: project) %>?service=' + service, {
+          method: 'POST',
+          headers: {
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+          },
+          body: formData
+        })
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(data) {
+          if (data.success) {
+            alert('Verbindung erfolgreich: ' + data.message);
+          } else {
+            alert('Verbindung fehlgeschlagen: ' + data.message);
+          }
+        })
+        .catch(function(error) {
+          alert('Fehler: ' + error.message);
+        });
+      });
+    });
+  });
+</script>
+

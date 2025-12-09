@@ -1,0 +1,93 @@
+<% content_for :sidebar do %>
+  <%= render partial: 'devops/sidebar' %>
+<% end %>
+
+<h2><%= l(:label_gitlab_integration) %></h2>
+
+<% if @devops_setting.gitlab_enabled? && @project_id %>
+  <div class="gitlab-content">
+    <h3><%= l(:label_last_commits) %></h3>
+    <% if @commits.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th><%= l(:field_author) %></th>
+            <th><%= l(:field_message) %></th>
+            <th><%= l(:field_date) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @commits.first(10).each do |commit| %>
+            <tr>
+              <td><%= commit['author_name'] %></td>
+              <td><%= truncate(commit['message'], length: 80) %></td>
+              <td><%= format_time(Time.parse(commit['created_at'])) %></td>
+              <td><%= link_to 'Ansehen', "#{@devops_setting.gitlab_config['base_url']}/-/commit/#{commit['id']}", target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+
+    <h3><%= l(:label_merge_requests) %></h3>
+    <% if @merge_requests.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><%= l(:field_subject) %></th>
+            <th><%= l(:field_status) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @merge_requests.first(10).each do |mr| %>
+            <tr>
+              <td>!<%= mr['iid'] %></td>
+              <td><%= mr['title'] %></td>
+              <td><%= mr['state'] %></td>
+              <td><%= link_to 'Ansehen', mr['web_url'], target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+
+    <h3><%= l(:label_pipelines) %> (Fehlgeschlagen)</h3>
+    <% if @pipelines.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><%= l(:field_status) %></th>
+            <th><%= l(:field_date) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @pipelines.first(10).each do |pipeline| %>
+            <tr>
+              <td>#<%= pipeline['id'] %></td>
+              <td><span class="status-<%= pipeline['status'] %>"><%= pipeline['status'] %></span></td>
+              <td><%= format_time(Time.parse(pipeline['created_at'])) %></td>
+              <td><%= link_to 'Ansehen', "#{@devops_setting.gitlab_config['base_url']}/-/pipelines/#{pipeline['id']}", target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+  </div>
+<% else %>
+  <div class="warning">
+    <%= l(:text_gitlab_not_configured) %>
+    <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops') %>
+  </div>
+<% end %>
+

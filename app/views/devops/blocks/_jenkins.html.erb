@@ -1,0 +1,39 @@
+<% project = local_assigns[:project] || @project %>
+<% if project && project.module_enabled?(:devops) %>
+  <% setting = DevopsSetting.find_by(project_id: project.id) %>
+  <% if setting && setting.jenkins_enabled? %>
+    <% client = setting.jenkins_client %>
+    <% config = setting.jenkins_config %>
+    
+    <% failed_jobs = client.failed_jobs rescue [] %>
+    
+    <div class="devops-block jenkins-block">
+      <h3><%= l(:label_jenkins_integration) %></h3>
+      
+      <% if config['job_name'] %>
+        <% job = client.job(config['job_name']) rescue nil %>
+        <% if job %>
+          <h4>Job: <%= job['name'] %></h4>
+          <p><%= l(:field_status) %>: <span class="status-<%= job['color'] %>"><%= job['color'] %></span></p>
+        <% end %>
+      <% end %>
+      
+      <% if failed_jobs.any? %>
+        <h4><%= l(:label_failed_jobs) %> (<%= failed_jobs.length %>)</h4>
+        <ul class="job-list">
+          <% failed_jobs.first(5).each do |job| %>
+            <li>
+              <%= link_to job['name'], "#{config['base_url']}/job/#{URI.encode_www_form_component(job['name'])}", target: '_blank', class: 'external' %>
+              <span class="status-<%= job['color'] %>"><%= job['color'] %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="nodata"><%= l(:text_no_failed_jobs) %></p>
+      <% end %>
+      
+      <%= link_to l(:label_view_all), project_devops_jenkins_path(project), class: 'more-link' %>
+    </div>
+  <% end %>
+<% end %>
+

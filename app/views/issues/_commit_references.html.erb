@@ -1,0 +1,19 @@
+<% if @issue && @issue.project.module_enabled?(:devops) %>
+  <% commit_refs = CommitReference.for_issue(@issue).recent.limit(10) %>
+  <% if commit_refs.any? %>
+    <div id="commit-references" class="commit-references">
+      <h3><%= l(:label_related_commits) %></h3>
+      <ul class="commit-list">
+        <% commit_refs.each do |ref| %>
+          <li>
+            <span class="commit-hash"><%= truncate(ref.commit_hash, length: 8) %></span>
+            <span class="commit-message"><%= truncate(ref.message, length: 60) %></span>
+            <span class="commit-author">- <%= ref.author_name %></span>
+            <%= link_to 'Ansehen', ref.commit_url, target: '_blank', class: 'external' %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+<% end %>
+

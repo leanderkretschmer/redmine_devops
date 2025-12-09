@@ -1,0 +1,31 @@
+<% project = local_assigns[:project] || @project %>
+<% if project && project.module_enabled?(:devops) %>
+  <% setting = DevopsSetting.find_by(project_id: project.id) %>
+  <% if setting && setting.zabbix_enabled? %>
+    <% client = setting.zabbix_client %>
+    <% config = setting.zabbix_config %>
+    
+    <% problems = client.problems(hostids: [], limit: 10) rescue [] %>
+    
+    <div class="devops-block zabbix-block">
+      <h3><%= l(:label_zabbix_integration) %></h3>
+      
+      <% if problems.any? %>
+        <h4><%= l(:label_problems) %> (<%= problems.length %>)</h4>
+        <ul class="problem-list">
+          <% problems.first(5).each do |problem| %>
+            <li>
+              <span class="problem-name"><%= truncate(problem['name'], length: 50) %></span>
+              <span class="severity-<%= problem['severity'] %>"><%= problem['severity'] %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="nodata"><%= l(:text_no_problems) %></p>
+      <% end %>
+      
+      <%= link_to l(:label_view_all), project_devops_zabbix_path(project), class: 'more-link' %>
+    </div>
+  <% end %>
+<% end %>
+

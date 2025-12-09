@@ -1,0 +1,78 @@
+<% content_for :sidebar do %>
+  <%= render partial: 'devops/sidebar' %>
+<% end %>
+
+<h2><%= l(:label_uptimekuma_integration) %></h2>
+
+<% if @devops_setting.uptimekuma_enabled? %>
+  <div class="uptimekuma-content">
+    <h3><%= l(:label_status_summary) %></h3>
+    <% if @status_summary %>
+      <div class="status-summary">
+        <div class="status-item">
+          <span class="label"><%= l(:label_total) %>:</span>
+          <span class="value"><%= @status_summary[:total] %></span>
+        </div>
+        <div class="status-item status-up">
+          <span class="label"><%= l(:label_up) %>:</span>
+          <span class="value"><%= @status_summary[:up] %></span>
+        </div>
+        <div class="status-item status-down">
+          <span class="label"><%= l(:label_down) %>:</span>
+          <span class="value"><%= @status_summary[:down] %></span>
+        </div>
+        <div class="status-item status-pending">
+          <span class="label"><%= l(:label_pending) %>:</span>
+          <span class="value"><%= @status_summary[:pending] %></span>
+        </div>
+        <div class="status-item status-maintenance">
+          <span class="label"><%= l(:label_maintenance) %>:</span>
+          <span class="value"><%= @status_summary[:maintenance] %></span>
+        </div>
+      </div>
+    <% end %>
+
+    <h3><%= l(:label_monitors) %></h3>
+    <% if @monitors.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th><%= l(:field_name) %></th>
+            <th><%= l(:field_url) %></th>
+            <th><%= l(:field_status) %></th>
+            <th><%= l(:field_uptime) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @monitors.each do |monitor| %>
+            <tr>
+              <td><%= monitor['name'] %></td>
+              <td><%= truncate(monitor['url'] || monitor['hostname'], length: 50) %></td>
+              <td>
+                <span class="status-<%= monitor['status'] %>">
+                  <%= case monitor['status']
+                      when 'up' then 'Online'
+                      when 'down' then 'Offline'
+                      when 'pending' then 'Wartend'
+                      else monitor['status']
+                      end %>
+                </span>
+              </td>
+              <td><%= monitor['uptime'] ? "#{monitor['uptime']}%" : '-' %></td>
+              <td><%= link_to 'Ansehen', "#{@devops_setting.uptimekuma_config['base_url']}/dashboard/#{monitor['id']}", target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+  </div>
+<% else %>
+  <div class="warning">
+    <%= l(:text_uptimekuma_not_configured) %>
+    <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops') %>
+  </div>
+<% end %>
+

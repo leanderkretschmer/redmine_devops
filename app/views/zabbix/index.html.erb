@@ -1,0 +1,63 @@
+<% content_for :sidebar do %>
+  <%= render partial: 'devops/sidebar' %>
+<% end %>
+
+<h2><%= l(:label_zabbix_integration) %></h2>
+
+<% if @devops_setting.zabbix_enabled? %>
+  <div class="zabbix-content">
+    <h3><%= l(:label_problems) %></h3>
+    <% if @problems.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th><%= l(:field_name) %></th>
+            <th><%= l(:field_severity) %></th>
+            <th><%= l(:field_date) %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @problems.first(20).each do |problem| %>
+            <tr>
+              <td><%= problem['name'] %></td>
+              <td><span class="severity-<%= problem['severity'] %>"><%= problem['severity'] %></span></td>
+              <td><%= format_time(Time.at(problem['clock'].to_i)) if problem['clock'] %></td>
+              <td><%= link_to 'Ansehen', "#{@devops_setting.zabbix_config['base_url']}/zabbix.php?action=problem.view&filter_name=&filter_show=1&filter_severity%5B%5D=0&filter_severity%5B%5D=1&filter_severity%5B%5D=2&filter_severity%5B%5D=3&filter_severity%5B%5D=4&filter_severity%5B%5D=5", target: '_blank', class: 'external' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+
+    <h3><%= l(:label_zabbix_host) %></h3>
+    <% if @hosts.any? %>
+      <table class="list">
+        <thead>
+          <tr>
+            <th><%= l(:field_name) %></th>
+            <th><%= l(:field_status) %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @hosts.first(20).each do |host| %>
+            <tr>
+              <td><%= host['name'] %></td>
+              <td><span class="status-<%= host['status'] == '0' ? 'enabled' : 'disabled' %>"><%= host['status'] == '0' ? 'Aktiv' : 'Deaktiviert' %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% end %>
+  </div>
+<% else %>
+  <div class="warning">
+    <%= l(:text_zabbix_not_configured) %>
+    <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops') %>
+  </div>
+<% end %>
+

@@ -1,0 +1,70 @@
+<% content_for :sidebar do %>
+  <%= render partial: 'devops/sidebar' %>
+<% end %>
+
+<h2><%= l(:label_jenkins_integration) %></h2>
+
+<% if @devops_setting.jenkins_enabled? %>
+  <div class="jenkins-content">
+    <% if @job_name && @job %>
+      <h3>Job: <%= @job['name'] %></h3>
+      <p><%= l(:field_status) %>: <span class="status-<%= @job['color'] %>"><%= @job['color'] %></span></p>
+
+      <h3><%= l(:label_last_builds) %></h3>
+      <% if @last_builds.any? %>
+        <table class="list">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><%= l(:field_status) %></th>
+              <th><%= l(:field_date) %></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @last_builds.each do |build| %>
+              <tr>
+                <td>#<%= build['number'] %></td>
+                <td><span class="status-<%= build['result']&.downcase %>"><%= build['result'] %></span></td>
+                <td><%= format_time(Time.at(build['timestamp'] / 1000)) if build['timestamp'] %></td>
+                <td><%= link_to 'Ansehen', "#{@devops_setting.jenkins_config['base_url']}/job/#{URI.encode_www_form_component(@job_name)}/#{build['number']}", target: '_blank', class: 'external' %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="nodata"><%= l(:label_no_data) %></p>
+      <% end %>
+    <% else %>
+      <h3><%= l(:label_failed_jobs) %></h3>
+      <% if @failed_jobs.any? %>
+        <table class="list">
+          <thead>
+            <tr>
+              <th><%= l(:field_name) %></th>
+              <th><%= l(:field_status) %></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @failed_jobs.each do |job| %>
+              <tr>
+                <td><%= job['name'] %></td>
+                <td><span class="status-<%= job['color'] %>"><%= job['color'] %></span></td>
+                <td><%= link_to 'Ansehen', "#{@devops_setting.jenkins_config['base_url']}/job/#{URI.encode_www_form_component(job['name'])}", target: '_blank', class: 'external' %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="nodata"><%= l(:label_no_data) %></p>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="warning">
+    <%= l(:text_jenkins_not_configured) %>
+    <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops') %>
+  </div>
+<% end %>
+

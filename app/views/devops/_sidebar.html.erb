@@ -1,0 +1,20 @@
+<h3><%= l(:label_devops) %></h3>
+<ul>
+  <li><%= link_to l(:label_overview), project_devops_path(@project) %></li>
+  <% if @devops_setting.github_enabled? %>
+    <li><%= link_to l(:label_github_integration), project_devops_github_path(@project) %></li>
+  <% end %>
+  <% if @devops_setting.gitlab_enabled? %>
+    <li><%= link_to l(:label_gitlab_integration), project_devops_gitlab_path(@project) %></li>
+  <% end %>
+  <% if @devops_setting.jenkins_enabled? %>
+    <li><%= link_to l(:label_jenkins_integration), project_devops_jenkins_path(@project) %></li>
+  <% end %>
+  <% if @devops_setting.zabbix_enabled? %>
+    <li><%= link_to l(:label_zabbix_integration), project_devops_zabbix_path(@project) %></li>
+  <% end %>
+  <% if @devops_setting.uptimekuma_enabled? %>
+    <li><%= link_to l(:label_uptimekuma_integration), project_devops_uptimekuma_path(@project) %></li>
+  <% end %>
+</ul>
+

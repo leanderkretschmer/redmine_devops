@@ -1,0 +1,58 @@
+<% content_for :sidebar do %>
+  <%= render partial: 'devops/sidebar' %>
+<% end %>
+
+<div class="contextual">
+  <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops'), class: 'icon icon-settings' %>
+</div>
+
+<h2><%= l(:label_devops) %></h2>
+
+<div class="devops-overview">
+  <div class="devops-services">
+    <% if @devops_setting.github_enabled? %>
+      <div class="devops-service-card">
+        <h3><%= l(:label_github_integration) %></h3>
+        <%= link_to l(:label_view_details), project_devops_github_path(@project), class: 'button' %>
+      </div>
+    <% end %>
+
+    <% if @devops_setting.gitlab_enabled? %>
+      <div class="devops-service-card">
+        <h3><%= l(:label_gitlab_integration) %></h3>
+        <%= link_to l(:label_view_details), project_devops_gitlab_path(@project), class: 'button' %>
+      </div>
+    <% end %>
+
+    <% if @devops_setting.jenkins_enabled? %>
+      <div class="devops-service-card">
+        <h3><%= l(:label_jenkins_integration) %></h3>
+        <%= link_to l(:label_view_details), project_devops_jenkins_path(@project), class: 'button' %>
+      </div>
+    <% end %>
+
+    <% if @devops_setting.zabbix_enabled? %>
+      <div class="devops-service-card">
+        <h3><%= l(:label_zabbix_integration) %></h3>
+        <%= link_to l(:label_view_details), project_devops_zabbix_path(@project), class: 'button' %>
+      </div>
+    <% end %>
+
+    <% if @devops_setting.uptimekuma_enabled? %>
+      <div class="devops-service-card">
+        <h3><%= l(:label_uptimekuma_integration) %></h3>
+        <%= link_to l(:label_view_details), project_devops_uptimekuma_path(@project), class: 'button' %>
+      </div>
+    <% end %>
+  </div>
+
+  <% unless @devops_setting.github_enabled? || @devops_setting.gitlab_enabled? || 
+            @devops_setting.jenkins_enabled? || @devops_setting.zabbix_enabled? || 
+            @devops_setting.uptimekuma_enabled? %>
+    <div class="warning">
+      <%= l(:text_no_devops_services_configured) %>
+      <%= link_to l(:label_configure), settings_project_path(@project, tab: 'devops') %>
+    </div>
+  <% end %>
+</div>
+

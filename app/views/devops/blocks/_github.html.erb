@@ -1,0 +1,46 @@
+<% project = local_assigns[:project] || @project %>
+<% if project && project.module_enabled?(:devops) %>
+  <% setting = DevopsSetting.find_by(project_id: project.id) %>
+  <% if setting && setting.github_enabled? %>
+    <% begin %>
+      <% client = setting.github_client %>
+      <% config = setting.github_config %>
+      <% if config['owner'] && config['repository'] %>
+        <% commits = client.commits(config['owner'], config['repository'], branch: config['branch'] || 'main', per_page: 5) rescue [] %>
+        <% pull_requests = client.pull_requests(config['owner'], config['repository'], state: 'open') rescue [] %>
+        
+        <div class="devops-block github-block">
+          <h3><%= l(:label_github_integration) %></h3>
+          
+          <% if commits.any? %>
+            <h4><%= l(:label_last_commits) %></h4>
+            <ul class="commit-list">
+              <% commits.each do |commit| %>
+                <li>
+                  <span class="commit-message"><%= truncate(commit['commit']['message'], length: 60) %></span>
+                  <span class="commit-author">- <%= commit['commit']['author']['name'] %></span>
+                  <%= link_to '→', commit['html_url'], target: '_blank', class: 'external' %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+          
+          <% if pull_requests.any? %>
+            <h4><%= l(:label_pull_requests) %> (<%= pull_requests.length %>)</h4>
+            <ul class="pr-list">
+              <% pull_requests.first(5).each do |pr| %>
+                <li>
+                  <%= link_to "##{pr['number']}: #{pr['title']}", pr['html_url'], target: '_blank', class: 'external' %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+          
+          <%= link_to l(:label_view_all), project_devops_github_path(project), class: 'more-link' %>
+        </div>
+      <% end %>
+    <% rescue => e %>
+      <div class="warning">Fehler beim Laden der GitHub-Daten: <%= e.message %></div>
+    <% end %>
+  <% end %>
+<% end %>
